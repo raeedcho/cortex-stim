@@ -1,0 +1,28 @@
+[workspace]
+name = "stim-record"
+description = "software package to run ICMS experiments and analyses"
+channels = ["conda-forge"]
+platforms = ["linux-64", "osx-arm64"]
+
+# Non-Python toolchain only — Python deps come from pyproject.toml
+# via the editable install below
+[dependencies]
+python = ">=3.11,<3.13"
+
+# Installs stim-record + all its [project.dependencies] from pyproject.toml
+[pypi-dependencies]
+stim-record = { path = ".", editable = true }
+
+# Dev tools (not read from pyproject.toml's optional-dependencies)
+[feature.dev.dependencies]
+pytest = ">=8.0"
+pytest-benchmark = ">=4.0"
+pytest-timeout = ">=2.0"
+ruff = ">=0.4"
+mypy = ">=1.10"
+
+[feature.dev.pypi-dependencies]
+types-PyYAML = ">=6.0"
+
+[environments]
+default = { features = ["dev"], solve-group = "default" }

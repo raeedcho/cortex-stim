@@ -1,0 +1,44 @@
+[build-system]
+requires = [
+    "setuptools>=61.0.0",
+    "wheel"
+]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "stim-record"
+version = "0.1.0"
+description = "software package to run ICMS experiments and analyses"
+authors = [
+    { name = "Raeed Chowdhury" }
+]
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = [
+    "numpy",
+    "pandas",
+    "pyarrow",
+    "seaborn",
+    "matplotlib",
+    "scikit-learn",
+    "omegaconf",
+    "altair",
+    "dvc",
+    "jupyter",
+    "vegafusion",
+    "vl-convert-python",
+    # remote dependencies
+    "trialframe @ git+https://github.com/raeedcho/trialframe.git",
+    "pyns @ git+https://github.com/raeedcho/pyns.git",
+    "nasnet @ git+https://github.com/raeedcho/nasnet.git"
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest",
+    "ruff",
+    "mypy",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
